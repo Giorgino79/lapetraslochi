@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titolo %}La.Pe Traslochi – traslochi, sgomberi e trasporti{% endblock %}</title>
+  <meta name="description" content="La.Pe Traslochi: traslochi, montaggio e smontaggio mobili, sgomberi, sgrosso e trasporti dedicati.">
+  <link rel="icon" href="{% static 'sito/img/icona.png' %}">
+  <link rel="stylesheet" href="{% static 'sito/stile.css' %}">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenitore barra-interna">
+      <a class="logo" href="{% url 'home' %}">
+        <img src="{% static 'sito/img/logo.png' %}" alt="La.Pe Traslochi" width="532" height="180">
+      </a>
+      <nav aria-label="Menu principale">
+        <details class="menu" id="menu-prodotti">
+          <summary>Prodotti</summary>
+          <ul>
+            {% for s in servizi %}<li><a href="#{{ s.slug }}">{{ s.titolo }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+        <a class="voce" href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block contenuto %}{% endblock %}</main>
+
+  <script src="{% static 'sito/menu.js' %}"></script>
+</body>
+</html>

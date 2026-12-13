@@ -1,0 +1,44 @@
+{% extends "sito/base.html" %}
+{% load static %}
+{% block contenuto %}
+<section class="apertura">
+  <img src="{% static 'sito/img/hero.jpg' %}" width="1024" height="683" fetchpriority="high"
+       alt="Operai che scaricano un mobile dal furgone dei traslochi con il carrello">
+  <div class="apertura-testo">
+    <h1 class="contenitore">Gli oggetti di una vita intera in mani sicure.</h1>
+  </div>
+</section>
+
+<section class="servizi contenitore" aria-label="I nostri servizi">
+  {% for s in servizi %}
+  <article class="servizio" id="{{ s.slug }}">
+    <img src="{% static 'sito/img/'|add:s.foto %}" alt="{{ s.alt }}" loading="lazy">
+    <div>
+      <h4>{{ s.titolo }}</h4>
+      <p>{{ s.testo }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<footer class="contatti" id="contatti">
+  <div class="contenitore">
+    <h2>Contatti</h2>
+    <p>Chiamaci per informazioni e preventivi.</p>
+    <div class="telefoni">
+      {% for c in contatti %}
+      <a class="tasto" href="tel:{{ c.tel }}"><span>{{ c.nome }}</span><strong>{{ c.telefono }}</strong></a>
+      {% endfor %}
+    </div>
+    <details class="crediti">
+      <summary>Crediti fotografici</summary>
+      <ul>
+        {% for dove, autore, licenza, link in crediti %}
+        <li>{{ dove }}: <a href="{{ link }}" rel="noopener" target="_blank">{{ autore }}</a> ({{ licenza }}), foto ridimensionata</li>
+        {% endfor %}
+      </ul>
+    </details>
+    <p class="piede">La.Pe Traslochi</p>
+  </div>
+</footer>
+{% endblock %}
