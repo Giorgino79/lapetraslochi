@@ -24,10 +24,13 @@
 <footer class="contatti" id="contatti">
   <div class="contenitore">
     <h2>Contatti</h2>
-    <p>Chiamaci per informazioni e preventivi.</p>
-    <div class="telefoni">
+    <p>Tocca un biglietto per chiamare: informazioni e preventivi.</p>
+    <div class="biglietti">
       {% for c in contatti %}
-      <a class="tasto" href="tel:{{ c.tel }}"><span>{{ c.nome }}</span><strong>{{ c.telefono }}</strong></a>
+      <a class="biglietto" href="tel:{{ c.tel }}">
+        <img src="{% static 'sito/img/'|add:c.biglietto %}" width="900" height="600" loading="lazy"
+             alt="Biglietto da visita La.Pe Traslochi: chiama {{ c.nome }} al {{ c.telefono }}">
+      </a>
       {% endfor %}
     </div>
     <details class="crediti">

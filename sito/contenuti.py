@@ -1,8 +1,11 @@
 """Testi del sito: si cambiano qui. L'ordine dei servizi è quello di menu e pagina."""
 
+# Nei contatti si vede il biglietto da visita di ognuno; toccandolo si chiama.
 CONTATTI = [
-    {"nome": "Emanuele", "telefono": "333 955 6727", "tel": "+393339556727"},
-    {"nome": "Ivan", "telefono": "327 870 5561", "tel": "+393278705561"},
+    {"nome": "Aristodemo", "telefono": "340 920 2686", "tel": "+393409202686",
+     "biglietto": "biglietto-aristodemo.jpg"},
+    {"nome": "Emanuele", "telefono": "333 955 6727", "tel": "+393339556727",
+     "biglietto": "biglietto-emanuele.jpg"},
 ]
 
 SERVIZI = [

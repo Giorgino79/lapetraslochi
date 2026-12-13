@@ -42,12 +42,12 @@ h4 { color: var(--blu); font-size: 1.6rem; line-height: 1.25; margin-bottom: 10p
 h4::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 8px; background: var(--arancio); }
 
 /* contatti */
-.contatti { background: var(--blu); color: #fff; padding: 56px 0 28px; }
+.contatti { background: var(--blu); color: #fff; padding: 56px 0 28px; text-align: center; }
 .contatti h2 { font-size: 2rem; }
-.telefoni { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 32px; }
-.tasto { display: flex; flex-direction: column; min-width: 240px; padding: 14px 22px; border-radius: 12px;
-         background: var(--arancio); text-decoration: none; }
-.tasto strong { font-size: 1.5rem; }
+.biglietti { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin: 22px 0 32px; }
+.biglietto { display: block; width: 100%; max-width: 420px; border-radius: 12px; overflow: hidden;
+             box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.biglietto img { width: 100%; height: auto; }
 .crediti, .piede { font-size: .85rem; opacity: .8; }
 .crediti summary { cursor: pointer; padding: 8px 0; }
 .crediti ul { list-style: none; }
@@ -65,6 +65,5 @@ h4::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 8
   .servizi { gap: 40px; padding-top: 36px; padding-bottom: 44px; }
   .servizio { grid-template-columns: 1fr; gap: 16px; }
   .servizio:nth-child(even) img { order: 0; }
-  .tasto { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
